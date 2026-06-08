@@ -1,0 +1,22 @@
+def addRepositories = { repositoryHandler ->
+    repositoryHandler.google()
+    repositoryHandler.mavenCentral()
+    repositoryHandler.maven { url 'https://jitpack.io' }
+}
+
+if (project.hasProperty("allprojects")) {
+    allprojects {
+        repositories {
+            addRepositories(repositories)
+        }
+    }
+} else {
+    ext.blocks = ext.has("blocks") ? ext.blocks : []
+    ext.blocks.add({
+        allprojects {
+            repositories {
+                addRepositories(repositories)
+            }
+        }
+    })
+}

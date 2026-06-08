@@ -1,0 +1,28 @@
+<ActionBar title="Catálogo Completo"></ActionBar>
+
+<StackLayout class="page">
+    <SearchBar [(ngModel)]="searchQuery" (textChange)="onSearch()" placeholder="Buscar elemento..."></SearchBar>
+
+    <StackLayout padding="10" backgroundColor="#f0f0f0">
+        <TextField [(ngModel)]="newItemName" customMinLength="4" #nameField="ngModel" hint="Sugerir nombre (mínimo 4 letras)" class="input"></TextField>
+        <Label text="El nombre es muy corto para el formulario" *ngIf="nameField.errors?.customMinLength" style="color: red; font-size: 12; margin-left: 5;"></Label>
+    </StackLayout>
+
+    <PullToRefresh (refresh)="refreshList($event)">
+        <ListView [items]="filteredItems" class="list-group" height="350">
+            <ng-template let-item="item">
+                <FlexboxLayout class="list-group-item" flexDirection="row" justifyContent="space-between" alignItems="center" p="10" (tap)="goToDetail(item.id)">
+                    <FlexboxLayout flexDirection="column">
+                        <Label [text]="item.name" style="font-weight: bold; font-size: 16;"></Label>
+                        <Label [text]="'Categoría: ' + item.category" style="color: gray; font-size: 13;"></Label>
+                    </FlexboxLayout>
+                    <Button text="⚙️" width="40" height="40" class="btn btn-outline" (tap)="showCategoryAction(item, $event)"></Button>
+                </FlexboxLayout>
+            </ng-template>
+        </ListView>
+    </PullToRefresh>
+
+    <FlexboxLayout justifyContent="center" alignItems="center" margin="15">
+        <Button #animateBtn text="Mantén presionado" class="btn btn-primary" p="15" backgroundColor="#3498db" color="white" borderRadius="10" (longPress)="onLongPress()"></Button>
+    </FlexboxLayout>
+</StackLayout>

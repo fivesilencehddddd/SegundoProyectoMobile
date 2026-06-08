@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { PersonComponent } from './people/person.component';
-import { PersonDetailComponent } from './people/person-detail.component';
+import { SearchListComponent } from './components/search-list/search-list.component';
+import { DetailComponent } from './components/detail/detail.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/items', pathMatch: 'full' },
-  { path: 'items', component: PersonComponent },
-  { path: 'item/:id', component: PersonDetailComponent },
+    { path: '', redirectTo: '/search', pathMatch: 'full' },
+    { path: 'search', component: SearchListComponent },
+    { path: 'detail/:id', component: DetailComponent }
 ];
